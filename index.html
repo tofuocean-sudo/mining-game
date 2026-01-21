@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mining Game - 一個刺激的3D第一人稱挖礦遊戲，探索50層礦坑，收集寶石，尋找大祕寶！">
+    <title>⛏️ 挖礦遊戲 Mining Game</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 開始畫面 -->
+    <div id="start-screen" class="screen">
+        <div class="mine-entrance">
+            <div class="entrance-frame"></div>
+            <div class="entrance-darkness"></div>
+        </div>
+        
+        <div class="start-panel">
+            <h1 class="game-title">⛏️ 挖礦遊戲</h1>
+            <p class="game-subtitle">Mining Adventure</p>
+            
+            <div class="player-info">
+                <div class="info-row">
+                    <label>礦工名稱</label>
+                    <input type="text" id="player-name" value="勇敢的礦工" maxlength="20">
+                </div>
+                
+                <div class="info-row">
+                    <label>持有金錢</label>
+                    <span class="money-display">💰 <span id="player-money">1000</span></span>
+                </div>
+                
+                <div class="info-row">
+                    <label>購買鏟子</label>
+                    <div class="shovel-input">
+                        <input type="number" id="shovel-count" min="1" value="50">
+                        <span class="shovel-icon">🔨</span>
+                    </div>
+                </div>
+                
+                <div class="info-row cost-row">
+                    <label>費用</label>
+                    <span class="cost-display">💰 <span id="shovel-cost">500</span></span>
+                </div>
+            </div>
+            
+            <button id="start-button" class="btn-start">
+                <span class="btn-icon">⛏️</span>
+                <span class="btn-text">進入礦坑</span>
+            </button>
+            
+            <div class="game-tips">
+                <h3>遊戲說明</h3>
+                <ul>
+                    <li>🔨 點擊方塊消耗鏟子挖掘</li>
+                    <li>💎 收集鑽石、紅寶石、藍寶石、祖母綠</li>
+                    <li>💣 特殊方塊不消耗鏟子</li>
+                    <li>👑 挖到第50層大祕寶即獲勝！</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 遊戲畫面 -->
+    <div id="game-screen" class="screen hidden">
+        <!-- 遊戲渲染區域 -->
+        <div id="game-container"></div>
+        
+        <!-- HUD -->
+        <div class="hud">
+            <div class="hud-item shovels">
+                <span class="hud-icon">🔨</span>
+                <span class="hud-value" id="hud-shovels">0</span>
+            </div>
+            
+            <div class="hud-item layer">
+                <span class="hud-icon">📍</span>
+                <span class="hud-label">層數</span>
+                <span class="hud-value" id="hud-layer">1 / 50</span>
+            </div>
+            
+            <div class="hud-item score">
+                <span class="hud-icon">⭐</span>
+                <span class="hud-label">分數</span>
+                <span class="hud-value" id="hud-score">0</span>
+            </div>
+        </div>
+        
+        <!-- 寶石統計 -->
+        <div class="gem-panel">
+            <div id="gem-stats">
+                <div class="gem-item diamond">💎 0</div>
+                <div class="gem-item ruby">❤️ 0</div>
+                <div class="gem-item sapphire">💙 0</div>
+                <div class="gem-item emerald">💚 0</div>
+            </div>
+        </div>
+        
+        <!-- 道具欄 -->
+        <div class="item-panel">
+            <div class="item-panel-title">道具欄</div>
+            <div id="item-slots"></div>
+        </div>
+        
+        <!-- 訊息框 -->
+        <div id="message-box" class="message-box hidden"></div>
+        
+        <!-- 前進對話框 -->
+        <div id="advance-dialog" class="dialog hidden">
+            <div class="dialog-content">
+                <h3>⬇️ 發現下一層入口</h3>
+                <p>是否要前進到下一層？<br><small>（前進後將無法返回上層）</small></p>
+                <div class="dialog-buttons">
+                    <button id="advance-yes" class="btn-dialog btn-yes">前進</button>
+                    <button id="advance-no" class="btn-dialog btn-no">留在這層</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 結算畫面 -->
+    <div id="end-screen" class="screen hidden">
+        <div class="end-panel">
+            <h1 id="end-title" class="end-title">遊戲結束</h1>
+            
+            <div id="end-stats" class="end-stats">
+                <!-- 動態生成統計內容 -->
+            </div>
+            
+            <button id="restart-button" class="btn-restart">
+                <span class="btn-icon">🔄</span>
+                <span class="btn-text">再來一次</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 載入 Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- 載入遊戲模組 -->
+    <script src="js/config.js"></script>
+    <script src="js/mine.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
